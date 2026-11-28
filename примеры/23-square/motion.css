@@ -1,0 +1,157 @@
+/* Progressive enhancement: content is visible unless motion.js prepares it. */
+:root {
+  --motion-ease: cubic-bezier(.4, .5, .1, 1);
+  --motion-duration: 1.3s;
+}
+
+[data-reveal="words"] .motion-word {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: .13em;
+  margin-bottom: -.13em;
+  vertical-align: top;
+}
+
+[data-reveal="words"] .motion-word-inner {
+  display: inline-block;
+  transform-origin: left bottom;
+}
+
+[data-reveal="words"].motion-ready .motion-word-inner {
+  opacity: 0;
+  transform: translate3d(0, 112%, 0);
+  transition:
+    transform var(--motion-duration) var(--motion-ease) var(--motion-word-delay, 0ms),
+    opacity .85s ease var(--motion-word-delay, 0ms);
+}
+
+[data-reveal="words"].motion-ready.is-visible .motion-word-inner {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+[data-reveal="media"].motion-ready {
+  overflow: hidden;
+  clip-path: inset(12% 0 12% 0);
+  transition: clip-path 1.55s var(--motion-ease);
+}
+
+[data-reveal="media"].motion-ready img {
+  scale: 1.055;
+  transition: scale 1.75s var(--motion-ease);
+}
+
+[data-reveal="media"].motion-ready.is-visible {
+  clip-path: inset(0);
+}
+
+[data-reveal="media"].motion-ready.is-visible img {
+  scale: 1;
+}
+
+[data-reveal="fade"].motion-ready {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition:
+    opacity 1.05s ease,
+    transform var(--motion-duration) var(--motion-ease);
+}
+
+[data-reveal="fade"].motion-ready.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+[data-reveal="brand"].motion-ready {
+  opacity: 0;
+  clip-path: inset(100% 0 0);
+  translate: 0 7%;
+  transition:
+    clip-path 1.65s var(--motion-ease),
+    translate 1.65s var(--motion-ease),
+    opacity .9s ease;
+}
+
+[data-reveal="brand"].motion-ready.is-visible {
+  opacity: 1;
+  clip-path: inset(0);
+  translate: 0 0;
+}
+
+/* Image frames need a height or aspect ratio supplied by the page layout. */
+[data-parallax-frame] { overflow: hidden; }
+img.motion-parallax {
+  display: block;
+  width: 100%;
+  height: 110%;
+  object-fit: cover;
+  /* 4.545% of a 110%-tall image centres the extra 10% in its frame. */
+  translate: 0 calc(-4.545455% + var(--motion-parallax-y, 0px));
+}
+
+.motion-roll-label {
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-block: .08em;
+  margin-block: -.08em;
+}
+
+.motion-roll-primary,
+.motion-roll-secondary {
+  display: block;
+  transition: transform .55s var(--motion-ease);
+}
+
+.motion-roll-secondary {
+  position: absolute;
+  inset: .08em 0 auto;
+  transform: translateY(125%);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  [data-roll]:hover .motion-roll-primary { transform: translateY(-125%); }
+  [data-roll]:hover .motion-roll-secondary { transform: translateY(0); }
+}
+
+/* Keyboard focus always leaves the original readable label in place. */
+[data-roll]:focus-visible .motion-roll-primary { transform: none; }
+[data-roll]:focus-visible .motion-roll-secondary { transform: translateY(125%); }
+
+/* Focusing any control in an unrevealed block immediately exposes it. */
+[data-reveal].motion-ready:focus-within {
+  opacity: 1;
+  clip-path: none;
+  transform: none;
+  translate: none;
+  transition: none;
+}
+
+[data-reveal="words"].motion-ready:focus-within .motion-word-inner {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal].motion-ready,
+  [data-reveal="words"].motion-ready .motion-word-inner,
+  [data-reveal="media"].motion-ready img {
+    opacity: 1 !important;
+    clip-path: none !important;
+    transform: none !important;
+    translate: none !important;
+    scale: none !important;
+    transition: none !important;
+  }
+  img.motion-parallax {
+    height: 100%;
+    translate: none;
+  }
+  .motion-roll-primary { transform: none !important; transition: none; }
+  .motion-roll-secondary { display: none; }
+}
+
+.amenity-card[data-reveal="media"].motion-ready img { transition: scale 1.75s var(--motion-ease), transform 1.5s var(--motion-ease); }
